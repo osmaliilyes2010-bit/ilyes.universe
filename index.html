@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخوارزمية الكونية :لغة النجوم والمادة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --space-depth: #010103;
+            --nebula-glow: #6a0dad;
+            --star-fire: #ffaa00;
+            --quantum-blue: #00f2ff;
+            --horizon-orange: #ff4500;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--space-depth);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        #starfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0b0b1a 0%, #000 100%);
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.4), var(--space-depth)), 
+                        url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        header h1 {
+            font-size: 7rem;
+            margin: 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff, var(--star-fire));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px rgba(255,170,0,0.6));
+            animation: pulse 4s infinite alternate;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 200px;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1.2s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+
+        .section.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 5rem;
+            color: var(--quantum-blue);
+            text-shadow: 3px 3px 10px rgba(0, 242, 255, 0.3);
+            margin-bottom: 50px;
+            border-bottom: 3px solid var(--star-fire);
+            display: inline-block;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        .text-deep {
+            font-size: 1.8rem;
+            line-height: 2.5;
+            text-align: justify;
+            color: #dcdcdc;
+            background: rgba(255,255,255,0.05);
+            padding: 50px;
+            border-radius: 40px;
+            border-left: 10px solid var(--nebula-glow);
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 20px;
+            transition: 0.6s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05) translateY(-20px);
+            border-color: var(--star-fire);
+            box-shadow: 0 0 50px rgba(255, 170, 0, 0.4);
+        }
+
+        .highlight {
+            color: var(--star-fire);
+            font-weight: 900;
+            text-decoration: underline;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.05); opacity: 1; }
+        }
+
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(to top, #000, transparent);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #aaa;
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            color: var(--star-fire);
+            font-weight: 700;
+            letter-spacing: 1px;
+            border: 1px solid var(--star-fire);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            background: rgba(255, 170, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="starfield"></div>
+
+    <header>
+        <h1>الخوارزميةالكونية:</h1>
+        <p style="font-size: 2.5rem; font-style: italic;">لغةالنجوم والمادة</p>
+    </header>
+
+    <div class="container">
+
+        <section class="section">
+            <h2>الانفجار العظيم: فجر الوجود</h2>
+            <div class="content-grid">
+                <div class="text-deep">
+                    قبل <span class="highlight">13.8 مليار سنة</span>، لم يكن هناك "مكان" ولا "زمان". بدأ الكون من نقطة تُعرف بـ <strong>"التفرد" (Singularity)</strong>، وهي حالة تكون فيها الكثافة والحرارة لا نهائية. في أول 10^-43 ثانية (زمن بلانك)، كانت القوى الفيزيائية الأربعة (الجاذبية، الكهرومغناطيسية، والقوى النووية) متحدة في قوة واحدة جبارة. 
+                    خلال مرحلة التضخم الكوني، تمدد الكون بمعدل يفوق الخيال، حيث تحول الفراغ من حجم الذرة إلى حجم المجرة في لمح البصر. نحن نعيش الآن في "بقايا" هذا الحدث، وما زلنا نستقبل <span class="highlight">إشعاع الخلفية الكونية الميكروي</span>، وهو الصدى الحراري الذي يثبت أن كل شيء بدأ من تلك النقطة الغامضة.
+                </div>
+                <div class="gallery">
+<style>
+  /* 1. This is the main box that holds EVERYTHING */
+  .main-wrapper {
+    width: 660px; /* Big enough for the video + a little extra */
+    display: block;
+    margin: 0 auto; /* Centers the whole thing on your page */
+  }
+
+  /* 2. This box ONLY holds the two square pictures */
+  .top-pics {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px; /* Forces space between pics and video */
+  }
+
+  .square-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+
+  /* 3. This is the MOSTASTIL (Rectangle) Video */
+  .bottom-video {
+    width: 640px;  /* Wide */
+    height: 360px; /* Shorter = Rectangle */
+    display: block;
+    border-radius: 10px;
+    background-color: black;
+  }
+</style>
+
+<div class="main-wrapper">
+
+  <div class="top-pics">
+    <img src="https://media.hswstatic.com/eyJidWNrZXQiOiJjb250ZW50Lmhzd3N0YXRpYy5jb20iLCJrZXkiOiJnaWZcL2JpZy1iYW5nLXNvdW5kLTFqcGcuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo4Mjh9LCJ0b0Zvcm1hdCI6ImF2aWYifX0=" class="square-img">
+    <img src="https://cdn.mos.cms.futurecdn.net/kMChxjg6MPHUGGcCparx7b-650-80.jpg.webp" class="square-img">
+  </div>
+
+  <video class="bottom-video" controls>
+    <source src="https://www.shutterstock.com/shutterstock/videos/3554597345/preview/stock-footage-the-big-bang-the-birth-of-our-universe-universe-science-astronomy.mp4" type="video/mp4">
+  </video>
+
+</div>
+
+        </section>
+
+        <section class="section">
+            <h2>الثقوب السوداء: مقبرة الزمكان</h2>
+            <div class="content-grid">
+                <div class="text-deep">
+                    الثقب الأسود ليس مجرد جسم فضائي، بل هو تمزق في نسيج الوجود. عندما ينفجر نجم عملاق (سوبرنوفا)، تنهار نواته تحت وطأة جاذبيتها الخاصة، مما يؤدي إلى انحناء الزمكان بشكل لا نهائي. 
+                    عندما تقترب من <strong>أفق الحدث (Event Horizon)</strong>، تتعرض لظاهرة تُسمى <strong>"تأثير السباغيتي" (Spaghettification)</strong>، حيث تتمدد جزيئات جسمك طولياً بسبب فرق الجاذبية الهائل بين قدميك ورأسك. داخل الثقب الأسود، يتوقف الزمن تماماً بالنسبة للمراقب الخارجي، وتصبح القوانين الفيزيائية مجرد ذكريات، حيث تتركز كل الكتلة في نقطة "التفرد" ذات الحجم الصفري.
+                </div>
+                <div class="gallery">
+                   <style>
+  /* 1. This is the main box that holds EVERYTHING */
+  .main-wrapper {
+    width: 660px; /* Big enough for the video + a little extra */
+    display: block;
+    margin: 0 auto; /* Centers the whole thing on your page */
+  }
+
+  /* 2. This box ONLY holds the two square pictures */
+  .top-pics {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px; /* Forces space between pics and video */
+  }
+
+  .square-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+
+  /* 3. This is the MOSTASTIL (Rectangle) Video */
+  .bottom-video {
+    width: 640px;  /* Wide */
+    height: 360px; /* Shorter = Rectangle */
+    display: block;
+    border-radius: 10px;
+    background-color: black;
+  }
+</style>
+
+<div class="main-wrapper">
+
+  <div class="top-pics">
+    <img src="https://scitechdaily.com/images/Black-Hole-Accetion-Disc-Illustration-777x437.jpg" class="square-img">
+    <img src="https://4kwallpapers.com/images/wallpapers/gargantua-black-4480x2520-9659.jpg" class="square-img">
+  </div>
+
+  <video class="bottom-video" controls>
+    <source src="https://assets.mixkit.co/videos/45020/45020-720.mp4" type="video/mp4">
+  </video>
+
+</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2> ولادة النجوم: رحلة المادة من الحالة الغازية إلى التوهج </h2>
+            <div class="content-grid">
+                <div class="text-deep">
+                    تولد النجوم من سحب غبارية هائلة تسمى <strong>"السدم" (Nebulae)</strong>. عندما تنهار هذه السحب بفعل الجاذبية، ترتفع حرارة مركزها لتصل إلى 15 مليون درجة مئوية. في هذه اللحظة، يبدأ <strong>الاندماج النووي (Nuclear Fusion)</strong>، حيث تلتحم ذرات الهيدروجين لتكوين الهيليوم، مطلقة طاقة هائلة تمنع النجم من الانهيار على نفسه.
+                    إن كل ذرة أكسجين تتردد في صدرك، وكل ذرة حديد تجري في عروقك، هي من تقدير الخالق الحكيم؛ الذي سخر أجرام السماء العظيمة منذ أمد بعيد، لتكون أسباباً في تهيئة مادة حياتك، ثم أنزلها إلى الأرض بقدرته، لتكون أنت اليوم حياً بفضله ومنّته
+                </div>
+                <table width="100%" border="0">
+  <tr>
+    <td>
+      <img src="https://cdn.mos.cms.futurecdn.net/vhDaJr7mjDA3VR4G8KyqQo-650-80.jpg.webp" width="100%" height="300">
+    </td>
+    <td>
+      <img src="https://static.independent.co.uk/2021/07/19/10/270690_web.jpg?quality=75&width=1250&crop=3%3A2%2Csmart&auto=webp" width="100%" height="300">
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <img src="https://cdn.esahubble.org/archives/images/thumb700x/heic0607a.jpg" width="100%" height="300">
+    </td>
+    <td>
+      <img src="https://as2.ftcdn.net/v2/jpg/09/38/32/69/1000_F_938326924_UVDfUDPNoRNBFotHbo9oLUF3nZ8fqTnn.jpg" width="100%" height="300">
+    </td>
+  </tr>
+</table>
+<section class="section">
+            <h2>مهمة أبولو 11: قفزة البشرية العملاقة</h2>
+            <div class="content-grid">
+                <div class="text-deep">
+                    في العشرين من يوليو عام <span class="highlight">1969</span>، تغير تاريخ البشرية للأبد عندما هبطت الوحدة القمرية "إيجل" على سطح القمر. لم تكن مهمة <strong>أبولو 11</strong> مجرد سباق سياسي نحو الفضاء، بل كانت ذروة الهندسة البشرية وتجسيداً للفضول الذي لا ينتهي. انطلق طاقم المكون من نيل آرمسترونغ، وباز ألدرين، ومايكل كولينز على متن الصاروخ"ساترن 5"، وهو أضخم آلة بناها الإنسان على الإطلاق. 
+                    واجه الطاقم تحديات تقنية مرعبة أثناء الهبوط، من إنذارات الحاسوب المتكررة إلى نقص الوقود الحاد، لكن آرمسترونغ تمكن من الهبوط يدوياً في "بحر الهدوء". تلك اللحظة التي وضع فيها قدمه على التراب القمري قائلاً: "هذه خطوة صغيرة لإنسان، وقفزة عملاقة للبشرية"، كانت إعلاناً بأن حدودنا ليست السماء، بل هي خيالنا فقط. لقد أعادت هذه المهمة تعريف مكانتنا في الكون وأثبتت أن المستحيل هو مجرد كلمة قابلة للكسر بالعلم والإرادة.
+                </div>
+                
+                <table width="100%" border="0" style="margin-top: 20px;">
+                    <tr>
+                        <td style="padding: 10px;">
+                            <img src="https://images.alphacoders.com/299/thumb-1920-299421.jpg" width="100%" height="400" style="border-radius: 20px; object-fit: cover; border: 2px solid var(--star-fire);">
+                        </td>
+                        <td style="padding: 10px;">
+                            <img src="https://images-assets.nasa.gov/image/as17-134-20382/as17-134-20382~large.jpg?w=1920&h=1920&fit=clip&crop=faces%2Cfocalpoint" width="100%" height="400" style="border-radius: 20px; object-fit: cover; border: 2px solid var(--star-fire);">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    <footer>
+        <p class="quote">"نحن مجرد سلالة متطورة من القردة على كوكب صغير يدور حول نجم عادي جداً، ولكننا نستطيع فهم الكون، وهذا يجعلنا مميزين جداً." - ستيفن هوكينج</p>
+        <div class="signature">إلياس قام بإنشاء هذاالموقع، أتمنى أن ينال إعجابكم</div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        const starsContainer = document.getElementById('starfield');
+        for (let i = 0; i < 400; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.backgroundColor = '#fff';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.opacity = Math.random();
+            star.style.borderRadius = '50%';
+            star.style.boxShadow = `0 0 ${Math.random() * 10}px #fff`;
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
